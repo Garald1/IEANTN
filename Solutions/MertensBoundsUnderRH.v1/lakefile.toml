@@ -1,0 +1,19 @@
+name = "solution_MertensBoundsUnderRH_v1"
+defaultTargets = ["Solution"]
+
+# The core library, for the node's `Conclusions`. Add whatever else the proof needs --
+# PNT+, LeanCert, PrimeCert -- here rather than in the core lakefile.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+# The library MertensNote of Garald1/WeilExplicitFormula (branch mertens-note), which proves the
+# conclusions; pinned at a published commit.
+[[require]]
+name = "WeilExplicitFormula"
+git = "https://github.com/Garald1/WeilExplicitFormula.git"
+rev = "88039fe4f50e147ad73257222e573b43d297fbdc"

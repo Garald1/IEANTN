@@ -1,0 +1,111 @@
+# Node metadata for `MertensBoundsUnderRH_low.v1`.  See docs/NODES.md.
+#
+# Theorem 1.1 of the Mertens note below 10^219: one of the two pieces MertensBoundsUnderRH assembles.
+version: "v0.4"
+
+node:
+  id: MertensBoundsUnderRH_low.v1
+  family: MertensBoundsUnderRH_low
+  version: v1
+  kind: paper
+  status: awaiting-verification
+
+project:
+  name: "Explicit bounds for the Mertens function under RH, below 10^219"
+  description: >-
+    Under the Riemann hypothesis, |M(x)| <= sqrt(x) exp(c log x / log log x) for x <= 10^219, with
+    c = 0.877 from 10^14, c = 0.75 from 10^23 and c = 0.5 from 10^73: Theorem 1.1, (1.4), of the
+    note "Explicit bounds for the Mertens function under the Riemann hypothesis" (Claude, 2026),
+    restricted to x <= 10^219. MertensBoundsUnderRH assembles it with MertensBoundsUnderRH_mid into
+    Theorem 1.1. The note proves Theorem 1.1 in one piece; it is split here only so that the
+    verification of each piece fits in one run of the verification workflow.
+  authors: ["Claude", "Harald Andres Helfgott"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Harald Andres Helfgott"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N37", "11M26"]
+
+conclusions:
+- id: theorem_1_1_low
+  declaration: MertensBoundsUnderRH_low.v1.theorem_1_1_low
+  challenge: MertensBoundsUnderRH_low.v1.challenge_theorem_1_1_low
+  imports:
+  - node: ZetaHadamard.v1
+    conclusion: logDeriv_partial_fractions
+  - node: WeilExplicitFormula.v1
+    conclusion: theorem_12_13
+  imports_status: identified
+  justifications:
+  - id: note
+    kind: literature
+    source: Claude2026Mertens
+    locator: "Theorem 1.1 and section 4.2 (sets 0-5 of the small certificate; the decade certificate)"
+    note: >-
+      The note proves Theorem 1.1 for all x >= 10^14; this conclusion is its restriction to
+      x <= 10^219. In the note this range is covered by sets 0-5 of the small certificate (section
+      4.2), which give c = 0.85 from 10^16, 0.7 from 10^28 and 0.5 from 10^73, and by the decade
+      certificate (one parameter set per decade), whose constants on the decades from 10^14 to 10^16
+      and from 10^23 to 10^28 are 0.877, 0.858 and 0.747, 0.735, 0.725, 0.715, 0.706.
+      THE IMPORTS ARE THE INPUTS OF THE LEAN PROOF: the partial-fraction expansion of zeta'/zeta (E2),
+      for the Hadamard-product identity behind Proposition 2.2 of the note, and Weil's explicit
+      formula (E3), for its Guinand-Weil step. The bound psi(x) < 1.03883 x of Rosser and
+      Schoenfeld (E1) is not needed below 10^219: there every bandwidth N of the certificate is
+      below 2 10^7, and the primes up to 2 10^7 are counted in the kernel. The note's Lemma 2.5 (a
+      bound for 1/zeta near the real axis) is proved in Lean without any input on the zeroes.
+      A LEAN SOLUTION IS PRESENT AND AWAITS VERIFICATION (Solutions/MertensBoundsUnderRH_low.v1);
+      until Comparator has run, the designated justification is the note.
+  designated: note
+
+sources:
+- title: "Explicit bounds for the Mertens function under the Riemann hypothesis"
+  authors: ["Claude"]
+  type: "paper"
+  id: "Claude2026Mertens"
+  relationship: formalizes
+  note: >-
+    Note written by Claude (Anthropic's AI model; Claude Fable 5.2 and Claude Opus 5.5) at the
+    request of H. A. Helfgott, November-December 2026. NOT YET PUBLIC as of 6 December 2026: it is
+    to be posted before this node is proposed. Theorem 1.1 there is restated on 6 December 2026 as
+    this node family states it. Its proof is computer-assisted (interval arithmetic, Arb), and it
+    has also been checked in Lean in Garald1/WeilExplicitFormula, library MertensNote.
+- title: "WeilExplicitFormula (library MertensNote, branch mertens-note)"
+  authors: ["Harald Andres Helfgott", "Claude"]
+  type: "other"
+  id: "WeilExplicitFormulaMertensNote"
+  relationship: other
+  note: >-
+    https://github.com/Garald1/WeilExplicitFormula. The Lean proof that the solution applies, pinned
+    at a full commit in the solution's lakefile.toml.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5.5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Wrote the Lean proof in Garald1/WeilExplicitFormula (library MertensNote), the split of
+      Theorem 1.1 into the three nodes MertensBoundsUnderRH, MertensBoundsUnderRH_low and
+      MertensBoundsUnderRH_mid, the statements and this metadata, under the direction of
+      H. A. Helfgott.
+
+review:
+  status: self-assessed
+  reviewers: ["Harald Andres Helfgott"]
+  notes: >-
+    The statements transcribe those of the note in Mathlib's language and were checked against the
+    Lean statements of the library MertensNote, which the solution proves by unfolding (StatementV2.lean
+    there). IEANTN.mertens is the library's mertens, sum of mu(n) over 1 <= n <= floor(x).
+
+limitations:
+- >-
+  THE SOURCE IS NOT YET PUBLIC (6 December 2026), and its proof has been checked by no human
+  referee; the Lean proof is the check. The node should not be proposed before the note is posted.
+- >-
+  A PIECE, NOT A RESULT OF THE NOTE AS STATED. The note states Theorem 1.1 for all x >= 10^14; the
+  upper limit 10^219 is where the proof changes parameter sets, and is chosen so that the Lean
+  replay of this piece takes about 1.3 hours of one core (measured on 6 December 2026).

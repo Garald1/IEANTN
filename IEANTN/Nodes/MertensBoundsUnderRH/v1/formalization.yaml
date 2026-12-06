@@ -1,0 +1,139 @@
+# Node metadata for `MertensBoundsUnderRH.v1`.  See docs/NODES.md.
+#
+# Theorem 1.1 of the Mertens note, assembled from MertensBoundsUnderRH_low and MertensBoundsUnderRH_mid.
+version: "v0.4"
+
+node:
+  id: MertensBoundsUnderRH.v1
+  family: MertensBoundsUnderRH
+  version: v1
+  kind: paper
+  status: awaiting-verification
+
+project:
+  name: "Explicit bounds for the Mertens function under the Riemann hypothesis"
+  description: >-
+    Under the Riemann hypothesis, |M(x)| <= sqrt(x) exp(c log x / log log x) with c = 0.877 for
+    x >= 10^14, c = 0.75 for x >= 10^23 and c = 0.5 for x >= 10^73; and, for log x >= 10^40,
+    |M(x)| <= (sqrt(x)/5) exp((1/4) log(27/4) log x / (log log x - log 24)), whose constant tends to
+    (1/4) log(27/4) = 0.477... : Theorem 1.1 of the note "Explicit bounds for the Mertens function
+    under the Riemann hypothesis" (Claude, 2026). The method is a known one made explicit: Newman's
+    contour integral, a lower bound for |zeta| near the critical line from the Guinand-Weil formula
+    and extremal majorants (Carneiro-Chandee) with the Dirichlet polynomial over primes kept
+    (Bui-Florea), averaged over t by the Montgomery-Vaughan inequality.
+  authors: ["Claude", "Harald Andres Helfgott"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Harald Andres Helfgott"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N37", "11M26"]
+
+conclusions:
+- id: theorem_1_1
+  declaration: MertensBoundsUnderRH.v1.theorem_1_1
+  challenge: MertensBoundsUnderRH.v1.challenge_theorem_1_1
+  imports:
+  - node: MertensBoundsUnderRH_low.v1
+    conclusion: theorem_1_1_low
+  - node: MertensBoundsUnderRH_mid.v1
+    conclusion: theorem_1_1_mid
+  - node: RosserSchoenfeld1962.v1
+    conclusion: equation_3_35
+  - node: ZetaHadamard.v1
+    conclusion: logDeriv_partial_fractions
+  - node: WeilExplicitFormula.v1
+    conclusion: theorem_12_13
+  imports_status: identified
+  justifications:
+  - id: note
+    kind: literature
+    source: Claude2026Mertens
+    locator: "Theorem 1.1, (1.4); section 4.2"
+    note: >-
+      THE FIRST TWO IMPORTS ARE THE NOTE'S OWN RANGES, split off into nodes of their own only so
+      that each verification fits in one run of the verification workflow: below 10^219
+      (MertensBoundsUnderRH_low) and from 10^219 to e^B, B = 2030443649883725 / 2^27
+      (MertensBoundsUnderRH_mid). Beyond e^B the Lean proof here uses sets 9-14 of the note's small
+      certificate up to log x = 10^40 and (1.5) beyond, and needs E1, E2 and E3 for that; with
+      c = 1/2 beyond 10^219 the three clauses follow, since the bound increases with c.
+      A LEAN SOLUTION IS PRESENT AND AWAITS VERIFICATION (Solutions/MertensBoundsUnderRH.v1);
+      until Comparator has run, the designated justification is the note.
+  designated: note
+- id: theorem_1_1_tail
+  declaration: MertensBoundsUnderRH.v1.theorem_1_1_tail
+  challenge: MertensBoundsUnderRH.v1.challenge_theorem_1_1_tail
+  imports:
+  - node: RosserSchoenfeld1962.v1
+    conclusion: equation_3_35
+  - node: ZetaHadamard.v1
+    conclusion: logDeriv_partial_fractions
+  - node: WeilExplicitFormula.v1
+    conclusion: theorem_12_13
+  imports_status: identified
+  justifications:
+  - id: note
+    kind: literature
+    source: Claude2026Mertens
+    locator: "Theorem 1.1, (1.5); Proposition 4.3"
+    note: >-
+      Proved by hand in the note (Proposition 4.3), from the pointwise bound for 1/zeta
+      (Proposition 2.2, which needs E2 and E3), Newman's contour integral (Lemma 4.1) and the bound
+      of Lemma 4.2 for the prime sum, which uses psi(x) < 1.03883 x (E1). The Lean proof follows the
+      note with the same parameters and cruder estimates.
+      A LEAN SOLUTION IS PRESENT AND AWAITS VERIFICATION (Solutions/MertensBoundsUnderRH.v1).
+  designated: note
+
+sources:
+- title: "Explicit bounds for the Mertens function under the Riemann hypothesis"
+  authors: ["Claude"]
+  type: "paper"
+  id: "Claude2026Mertens"
+  relationship: formalizes
+  note: >-
+    Note written by Claude (Anthropic's AI model; Claude Fable 5.2 and Claude Opus 5.5) at the
+    request of H. A. Helfgott, November-December 2026. NOT YET PUBLIC as of 6 December 2026: it is
+    to be posted before this node is proposed. Theorem 1.1 there is restated on 6 December 2026 as
+    this node family states it. Its proof is computer-assisted (interval arithmetic, Arb), and it
+    has also been checked in Lean in Garald1/WeilExplicitFormula, library MertensNote.
+- title: "WeilExplicitFormula (library MertensNote, branch mertens-note)"
+  authors: ["Harald Andres Helfgott", "Claude"]
+  type: "other"
+  id: "WeilExplicitFormulaMertensNote"
+  relationship: other
+  note: >-
+    https://github.com/Garald1/WeilExplicitFormula. The Lean proof that the solution applies, pinned
+    at a full commit in the solution's lakefile.toml.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5.5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Wrote the Lean proof in Garald1/WeilExplicitFormula (library MertensNote), the split of
+      Theorem 1.1 into the three nodes MertensBoundsUnderRH, MertensBoundsUnderRH_low and
+      MertensBoundsUnderRH_mid, the statements and this metadata, under the direction of
+      H. A. Helfgott.
+
+review:
+  status: self-assessed
+  reviewers: ["Harald Andres Helfgott"]
+  notes: >-
+    The statements transcribe those of the note in Mathlib's language and were checked against the
+    Lean statements of the library MertensNote, which the solution proves by unfolding (StatementV2.lean
+    there). IEANTN.mertens is the library's mertens, sum of mu(n) over 1 <= n <= floor(x).
+
+limitations:
+- >-
+  THE SOURCE IS NOT YET PUBLIC (6 December 2026), and its proof has been checked by no human
+  referee; the Lean proof is the check. The node should not be proposed before the note is posted.
+- >-
+  Theorem 1.1 was restated on 6 December 2026. The six clauses of its earlier form (c = 0.93 from
+  10^12, 0.85 from 10^16, 0.8 from 10^19, 0.7 from 10^28, 0.6 from 10^42, 0.5 from 10^73) are kept
+  in Table 2 of the note and are not stated here.
+- >-
+  No novelty is claimed for the method; the note says so and attributes each step.

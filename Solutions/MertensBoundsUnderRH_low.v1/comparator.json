@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.MertensBoundsUnderRH_low.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MertensBoundsUnderRH_low.v1.challenge_theorem_1_1_low"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
