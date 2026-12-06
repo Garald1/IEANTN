@@ -16,4 +16,4 @@ roots = ["Solution"]
 [[require]]
 name = "WeilExplicitFormula"
 git = "https://github.com/Garald1/WeilExplicitFormula.git"
-rev = "88039fe4f50e147ad73257222e573b43d297fbdc"
+rev = "8cfcab39764ce41dec7f198ed6e8d7162d7db69c"
